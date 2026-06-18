@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Independent Study & Scientific Research Exam (Chapters 1-2)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Styling for traditional academic look with high-fidelity components */
+    .academic-border {
+      border: 3px double #1e3a8a;
+    }
+    .watermark {
+      background-image: radial-gradient(#1e3a8a 1px, transparent 0);
+      background-size: 24px 24px;
+      opacity: 0.03;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-serif min-h-screen relative flex flex-col">
+
+  <!-- Watermark effect overlay -->
+  <div class="absolute inset-0 watermark pointer-events-none z-0"></div>
+
+  <!-- Header & Navigation Status Bar -->
+  <header class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 shadow-md z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-900 text-white p-2 rounded-md font-bold text-sm tracking-widest uppercase">
+          IS-EP
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-blue-950 uppercase tracking-tight">Independent Study Exam (Chapters 1–2)</h1>
+          <p class="text-xs text-slate-500 font-sans">Grade 8 • Academic Year 2025–2026 • Bilingual Program</p>
+        </div>
+      </div>
+      
+      <!-- Interactive Timer & Submission Controls -->
+      <div class="flex items-center gap-4">
+        <!-- Timer -->
+        <div id="timerContainer" class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg text-amber-900 font-mono text-base md:text-lg font-bold shadow-sm">
+          <svg class="w-5 h-5 text-amber-700 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timerDisplay">40:00</span>
+        </div>
+        
+        <!-- Controls -->
+        <button id="btnPauseTimer" onclick="toggleTimer()" class="p-1.5 rounded hover:bg-slate-100 border border-slate-200 text-slate-600 transition" title="Pause / Resume">
+          <svg id="pauseIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </button>
+        
+        <button onclick="confirmSubmit()" class="bg-blue-900 text-white hover:bg-blue-950 px-5 py-2 rounded-lg font-sans font-semibold text-sm transition tracking-wider shadow-md hover:shadow-lg">
+          Submit Exam
+        </button>
+      </div>
+    </div>
+    
+    <!-- Progress Indicator -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progressBar" class="bg-blue-800 h-full w-0 transition-all duration-300"></div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-grow z-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
+    
+    <!-- Navigation Quick-Links and Instructions (Desktop Left Side) -->
+    <aside class="lg:col-span-1 space-y-6">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm sticky top-24">
+        <h3 class="text-md font-bold text-slate-800 mb-3 uppercase tracking-wider font-sans text-xs">Exam Structure</h3>
+        <ul class="space-y-2 text-sm font-sans">
+          <li>
+            <a href="#part1" class="flex justify-between items-center py-2 px-3 rounded hover:bg-slate-50 text-slate-700 hover:text-blue-900 transition">
+              <span>Part I: Reading & Lexis (1-10)</span>
+              <span id="badge-part1" class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-500">0/10</span>
+            </a>
+          </li>
+          <li>
+            <a href="#part2" class="flex justify-between items-center py-2 px-3 rounded hover:bg-slate-50 text-slate-700 hover:text-blue-900 transition">
+              <span>Part II: Scientific Reasoning (11-25)</span>
+              <span id="badge-part2" class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-500">0/15</span>
+            </a>
+          </li>
+          <li>
+            <a href="#part3" class="flex justify-between items-center py-2 px-3 rounded hover:bg-slate-50 text-slate-700 hover:text-blue-900 transition">
+              <span>Part III: Key Terms Precision (26-35)</span>
+              <span id="badge-part3" class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-500">0/10</span>
+            </a>
+          </li>
+        </ul>
+        
+        <div class="mt-6 pt-6 border-t border-slate-100">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 font-sans">Instructions (คำชี้แจง)</h4>
+          <p class="text-xs text-slate-600 font-sans leading-relaxed">
+            Answer all 35 questions. You have exactly 40 minutes. Results are instantly analyzed using our diagnostic rubric.
+          </p>
+          <p class="text-xs text-slate-500 font-sans leading-relaxed mt-2">
+            ตอบคำถามทั้ง 35 ข้อ มีเวลาสอบ 40 นาที ระบบจะประเมินผลการสอบวิเคราะห์จุดแข็งและจุดปรับปรุงโดยละเอียดทันทีหลังส่งกระดาษคำตอบ
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Examination Paper (Center & Right Column) -->
+    <section class="lg:col-span-3 space-y-12">
+      
+      <!-- Academic Cover Block -->
+      <div class="bg-white p-8 rounded-xl border border-slate-200 academic-border shadow-sm text-center space-y-4">
+        <h2 class="text-2xl font-bold uppercase tracking-tight text-blue-950">
+          Independent Study & Scientific Research (IS1)<br>
+          <span class="text-xl font-medium tracking-normal text-slate-700 normal-case italic">Chapters 1 & 2 • Synthesis of Inquiry Foundations</span>
+        </h2>
+        <div class="h-0.5 w-32 bg-blue-900 mx-auto"></div>
+        <p class="text-sm max-w-lg mx-auto text-slate-600">
+          This exam mirrors standard University of Cambridge PET & FCE formatting adapted for Grade 8 bilingual learners. It incorporates elements of Bloom's Taxonomy, K-S-A criteria, and scientific process logic.
+        </p>
+        
+        <!-- Student Information Form -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 max-w-xl mx-auto text-left font-sans text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name / ชื่อ-นามสกุล</label>
+            <input id="studentName" type="text" placeholder="e.g. Somchai Dee" class="w-full px-3 py-2 border border-slate-200 rounded-md bg-slate-50 focus:bg-white transition">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Group / กลุ่มวิจัย</label>
+            <input id="studentGroup" type="text" placeholder="e.g. Group A4" class="w-full px-3 py-2 border border-slate-200 rounded-md bg-slate-50 focus:bg-white transition">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Date / วันที่</label>
+            <input id="examDate" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-md bg-slate-100 cursor-not-allowed" readonly>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part I: Reading Comprehension & Context Lexis -->
+      <div id="part1" class="space-y-8 scroll-mt-24">
+        <div class="border-b-2 border-slate-900 pb-2">
+          <span class="text-xs bg-slate-950 text-white font-sans px-3 py-1 font-bold tracking-widest uppercase">Part I (10 Points)</span>
+          <h3 class="text-xl font-bold mt-2 text-slate-900">Reading Comprehension & Lexical Precision (PET/FCE Format)</h3>
+          <p class="text-xs text-slate-500 italic mt-1 font-sans">
+            Directions: Choose the best lexical option or interpret the handbook textual passages correctly. (เลือกคำตอบที่ถูกต้องที่สุดตามบริบทของคู่มือ)
+          </p>
+        </div>
+
+        <!-- SVG Visual Element: Bloom's Homework vs IS Depth -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+          <span class="text-xs text-slate-400 font-sans uppercase font-bold tracking-wider mb-2">Figure 1.1: Cognitive Depth Pyramid (Homework vs. IS)</span>
+          <svg viewBox="0 0 500 240" class="w-full max-w-md h-auto">
+            <!-- Homework side -->
+            <polygon points="50,200 220,200 135,50" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="80" y1="140" x2="190" y2="140" stroke="#94a3b8" stroke-dasharray="4"/>
+            <text x="135" y="100" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#64748b">RECALL</text>
+            <text x="135" y="170" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#64748b">PRACTISE</text>
+            <text x="135" y="225" font-family="Times New Roman" font-size="12" font-weight="bold" text-anchor="middle" fill="#475569">HOMEWORK</text>
+
+            <!-- Arrow -->
+            <line x1="230" y1="120" x2="270" y2="120" stroke="#1e3a8a" stroke-width="3" marker-end="url(#arrow)"/>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e3a8a" />
+              </marker>
+            </defs>
+
+            <!-- Independent Study Side -->
+            <polygon points="280,200 450,200 365,50" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+            <line x1="310" y1="140" x2="420" y2="140" stroke="#1e3a8a" stroke-dasharray="4"/>
+            <text x="365" y="100" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">SYNTHESIS</text>
+            <text x="365" y="170" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a">EVALUATE</text>
+            <text x="365" y="225" font-family="Times New Roman" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">INDEPENDENT STUDY</text>
+          </svg>
+        </div>
+
+        <!-- Question List for Part I -->
+        <div id="questions-part1" class="space-y-6">
+          <!-- MCQs dynamically rendered here -->
+        </div>
+      </div>
+
+      <!-- Part II: Scientific Reasoning & IBL Principles -->
+      <div id="part2" class="space-y-8 scroll-mt-24">
+        <div class="border-b-2 border-slate-900 pb-2">
+          <span class="text-xs bg-slate-950 text-white font-sans px-3 py-1 font-bold tracking-widest uppercase">Part II (15 Points)</span>
+          <h3 class="text-xl font-bold mt-2 text-slate-900">Scientific Reasoning & IBL Principles (5E + PBL Context)</h3>
+          <p class="text-xs text-slate-500 italic mt-1 font-sans">
+            Directions: Apply scientific inquiry rules, analyze variables, and apply the FINER framework to research problems. (วิเคราะห์กระบวนการทางวิทยาศาสตร์และประเมินเกณฑ์คำถามวิจัย FINER)
+          </p>
+        </div>
+
+        <!-- SVG Visual Element: The 5E Cycle -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+          <span class="text-xs text-slate-400 font-sans uppercase font-bold tracking-wider mb-2">Figure 2.1: The 5E Inquiry Loop</span>
+          <svg viewBox="0 0 500 200" class="w-full max-w-md h-auto">
+            <!-- Center Iterative circular loop -->
+            <circle cx="250" cy="100" r="70" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="250" y="105" font-family="Times New Roman" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e3a8a" class="animate-pulse">ITERATIVE LOOP</text>
+            
+            <!-- Nodes -->
+            <!-- Engage -->
+            <g transform="translate(250, 20)">
+              <rect x="-40" y="-12" width="80" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="0" y="5" font-family="Times New Roman" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">E1: Engage</text>
+            </g>
+            <!-- Explore -->
+            <g transform="translate(390, 80)">
+              <rect x="-40" y="-12" width="80" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="0" y="5" font-family="Times New Roman" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">E2: Explore</text>
+            </g>
+            <!-- Explain -->
+            <g transform="translate(340, 160)">
+              <rect x="-40" y="-12" width="80" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="0" y="5" font-family="Times New Roman" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">E3: Explain</text>
+            </g>
+            <!-- Elaborate -->
+            <g transform="translate(160, 160)">
+              <rect x="-40" y="-12" width="80" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="0" y="5" font-family="Times New Roman" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">E4: Elaborate</text>
+            </g>
+            <!-- Evaluate -->
+            <g transform="translate(110, 80)">
+              <rect x="-40" y="-12" width="80" height="24" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5" />
+              <text x="0" y="5" font-family="Times New Roman" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">E5: Evaluate</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Question List for Part II -->
+        <div id="questions-part2" class="space-y-6">
+          <!-- MCQs dynamically rendered here -->
+        </div>
+      </div>
+
+      <!-- Part III: Precision Terminology Short Answers -->
+      <div id="part3" class="space-y-8 scroll-mt-24">
+        <div class="border-b-2 border-slate-900 pb-2">
+          <span class="text-xs bg-slate-950 text-white font-sans px-3 py-1 font-bold tracking-widest uppercase">Part III (10 Points)</span>
+          <h3 class="text-xl font-bold mt-2 text-slate-900">Key Terms & Conceptual Precision (Short Answers)</h3>
+          <p class="text-xs text-slate-500 italic mt-1 font-sans">
+            Directions: Provide the exact technical English term (1 or 2 words max) based on the Handbook's definitions. (ระบุคำศัพท์ภาษาอังกฤษทางวิชาการที่ถูกต้องและมีความยาวไม่เกิน 1-2 คำ)
+          </p>
+        </div>
+
+        <!-- SVG Visual Element: Mung Bean experiment setup -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+          <span class="text-xs text-slate-400 font-sans uppercase font-bold tracking-wider mb-2">Figure 2.2: Worked Mung-Bean Growth Model</span>
+          <svg viewBox="0 0 500 160" class="w-full max-w-md h-auto">
+            <!-- Soil line -->
+            <line x1="20" y1="130" x2="480" y2="130" stroke="#78350f" stroke-width="4"/>
+            
+            <!-- Red Light container -->
+            <g transform="translate(80, 0)">
+              <rect x="-30" y="10" width="60" height="120" fill="none" stroke="#ef4444" stroke-dasharray="2 2" />
+              <text x="0" y="25" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#ef4444">RED LIGHT</text>
+              <!-- Sprouts -->
+              <path d="M 0 130 Q -10 90 -5 70" fill="none" stroke="#22c55e" stroke-width="3"/>
+              <path d="M -5 70 Q 0 60 5 65" fill="none" stroke="#22c55e" stroke-width="2"/>
+              <text x="0" y="145" font-family="Times New Roman" font-size="11" text-anchor="middle" fill="#64748b">Height: 6cm</text>
+            </g>
+
+            <!-- Blue Light container -->
+            <g transform="translate(200, 0)">
+              <rect x="-30" y="10" width="60" height="120" fill="none" stroke="#3b82f6" stroke-dasharray="2 2" />
+              <text x="0" y="25" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#3b82f6">BLUE LIGHT</text>
+              <!-- Sprouts -->
+              <path d="M 0 130 Q -15 80 -10 35" fill="none" stroke="#22c55e" stroke-width="3"/>
+              <path d="M -10 35 Q -2 25 10 30" fill="none" stroke="#22c55e" stroke-width="2"/>
+              <text x="0" y="145" font-family="Times New Roman" font-size="11" text-anchor="middle" fill="#64748b">Height: 9.5cm</text>
+            </g>
+
+            <!-- Green Light container -->
+            <g transform="translate(320, 0)">
+              <rect x="-30" y="10" width="60" height="120" fill="none" stroke="#10b981" stroke-dasharray="2 2" />
+              <text x="0" y="25" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#10b981">GREEN LIGHT</text>
+              <!-- Sprouts -->
+              <path d="M 0 130 Q -5 110 -2 105" fill="none" stroke="#22c55e" stroke-width="3"/>
+              <text x="0" y="145" font-family="Times New Roman" font-size="11" text-anchor="middle" fill="#64748b">Height: 2.5cm</text>
+            </g>
+
+            <!-- White Light container -->
+            <g transform="translate(440, 0)">
+              <rect x="-30" y="10" width="60" height="120" fill="none" stroke="#94a3b8" stroke-dasharray="2 2" />
+              <text x="0" y="25" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#64748b">WHITE LIGHT</text>
+              <!-- Sprouts -->
+              <path d="M 0 130 Q -8 95 -4 80" fill="none" stroke="#22c55e" stroke-width="3"/>
+              <text x="0" y="145" font-family="Times New Roman" font-size="11" text-anchor="middle" fill="#64748b">Height: 5cm</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="questions-part3" class="space-y-6">
+          <!-- Text answers dynamically rendered here -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Grading and Analytics Diagnostic Modal / Section Overlay -->
+  <div id="diagnosticModal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur z-50 overflow-y-auto p-4 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full p-8 shadow-2xl space-y-6 relative">
+      
+      <!-- Top banner -->
+      <div class="text-center border-b border-slate-200 pb-4 space-y-2">
+        <span class="text-xs bg-emerald-500 text-white font-sans px-3 py-1 font-bold rounded-full uppercase tracking-wider">Evaluation Completed</span>
+        <h2 class="text-3xl font-extrabold text-blue-950 font-serif">Diagnostic & Grading Report</h2>
+        <p class="text-sm font-sans text-slate-500" id="reportHeaderInfo"></p>
+      </div>
+
+      <!-- Core Score & Progress Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <!-- Score Box -->
+        <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100 flex flex-col justify-center items-center">
+          <span class="text-sm font-sans font-bold text-blue-900 uppercase">Score / คะแนน</span>
+          <span id="finalScoreDisplay" class="text-5xl font-black text-blue-950 my-2">-- / 35</span>
+          <span id="performanceBadge" class="text-xs px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-sans font-bold uppercase tracking-wider">Excellent</span>
+        </div>
+
+        <!-- Grade / Equivalency -->
+        <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-100 flex flex-col justify-center items-center">
+          <span class="text-sm font-sans font-bold text-amber-900 uppercase">CEFR Equivalent</span>
+          <span id="fceGradeDisplay" class="text-4xl font-extrabold text-amber-950 my-2">Grade B (FCE)</span>
+          <span class="text-xs text-slate-500 font-sans leading-tight">Calculated based on FCE raw score scale conversion for upper secondary bilingual standard.</span>
+        </div>
+
+        <!-- Completion stats -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex flex-col justify-center items-center">
+          <span class="text-sm font-sans font-bold text-slate-700 uppercase">Time Used / เวลาที่ใช้</span>
+          <span id="timeUsedDisplay" class="text-4xl font-extrabold text-slate-900 my-2">--:--</span>
+          <span class="text-xs text-slate-500 font-sans">Out of 40:00 allocated minutes.</span>
+        </div>
+      </div>
+
+      <!-- Skill-Wise Analysis (Knowledge, Skills, Attitude - K-S-A Metrics) -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b pb-1 font-sans">Cognitive Domain & Sub-skill Matrix (การวิเคราะห์ทักษะย่อย)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+          
+          <!-- Skill Bar: Knowledge (Factual Mastery) -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold text-xs uppercase tracking-wider text-slate-600">
+              <span>Knowledge (Mastery of Terminology & Models)</span>
+              <span id="skillScore-K">--%</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="skillBar-K" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <!-- Skill Bar: Skills (Inquiry Process Logic) -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold text-xs uppercase tracking-wider text-slate-600">
+              <span>Skills (Scientific Reasoning & Application)</span>
+              <span id="skillScore-S">--%</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="skillBar-S" class="bg-indigo-600 h-full w-0 transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <!-- Skill Bar: Attitude / Mindset -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold text-xs uppercase tracking-wider text-slate-600">
+              <span>Attitude (Ethics, Academic Integrity, Collaboration)</span>
+              <span id="skillScore-A">--%</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="skillBar-A" class="bg-amber-500 h-full w-0 transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <!-- Skill Bar: Bloom's High-Order Thinking -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold text-xs uppercase tracking-wider text-slate-600">
+              <span>Bloom's HOTS (Analysis, Synthesis, Evaluation)</span>
+              <span id="skillScore-HOTS">--%</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="skillBar-HOTS" class="bg-rose-500 h-full w-0 transition-all duration-500"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Detailed Strengths, Weaknesses, and Remediation Tips -->
+      <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-sm font-sans space-y-3">
+        <h4 class="font-bold text-slate-900 border-b pb-1 font-serif text-base">Personalized Learning & Remediation Plan</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded uppercase">Identified Strengths:</span>
+            <p id="strengthsFeedback" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+          </div>
+          <div>
+            <span class="text-xs font-bold text-rose-800 bg-rose-50 px-2 py-0.5 rounded uppercase">Key Focus Areas & Improvements:</span>
+            <p id="weaknessesFeedback" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action items -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500 font-sans">
+          This report is formatted in APA 7th Edition compatibility standard format.
+        </div>
+        <div class="flex gap-2">
+          <button onclick="downloadDiagnosticReport()" class="bg-blue-900 hover:bg-blue-950 text-white font-sans font-semibold text-xs px-4 py-2.5 rounded transition shadow flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Download Diagnostic Report (.txt)
+          </button>
+          <button onclick="closeDiagnostic()" class="border border-slate-300 hover:bg-slate-100 text-slate-700 font-sans font-semibold text-xs px-4 py-2.5 rounded transition">
+            Review Answers
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 z-10 font-sans text-center text-xs mt-12">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p>THAI BILINGUAL EDUCATION PROGRAM • โครงการการศึกษาสองภาษา</p>
+      <p>Based on the Curriculum Standards: Aligned with National Focus on Learner-Centered, Analytical Thinking, APA 7th Edition & Springer Nature Guidelines</p>
+      <p class="text-slate-600">&copy; 2026 Academic Evaluation Frameworks. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Notification Dialog Component -->
+  <div id="notificationDialog" class="hidden fixed top-4 right-4 z-50 bg-amber-50 border border-amber-200 rounded-lg p-4 shadow-lg flex items-start gap-3 max-w-sm font-sans animate-bounce">
+    <div class="bg-amber-100 text-amber-800 rounded-full p-1">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+      </svg>
+    </div>
+    <div class="flex-grow space-y-1">
+      <h4 class="font-bold text-amber-900 text-sm" id="notifTitle">Warning</h4>
+      <p class="text-xs text-amber-700" id="notifText">Message body</p>
+    </div>
+    <button onclick="closeNotif()" class="text-slate-400 hover:text-slate-600">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Custom Confirmation Dialog Box -->
+  <div id="confirmDialog" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4 font-sans text-sm">
+      <h3 class="text-lg font-bold text-slate-900 font-serif">Are you ready to submit your exam?</h3>
+      <p class="text-slate-600">
+        Once you submit, your score and full academic progress breakdown will be processed immediately. You cannot change your answers.
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeConfirmDialog()" class="px-4 py-2 rounded border border-slate-200 hover:bg-slate-50 transition text-slate-700">Go Back</button>
+        <button onclick="executeFinalSubmission()" class="px-5 py-2 rounded bg-blue-900 hover:bg-blue-950 text-white transition font-semibold">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize date automatically
+    document.getElementById('examDate').value = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    // Exam Database
+    const mcqDatabase = [
+      // Part I: Reading & Lexis (1-10)
+      {
+        id: 1,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "บทนิยามและลักษณะเฉพาะของการศึกษาค้นคว้าอิสระ",
+        question: "Complete the sentence with the correct academic vocabulary: 'Unlike typical homework tasks, Independent Study (IS) places the student at the centre as an active _______ of knowledge.'",
+        options: [
+          "A. receiver (ผู้รับข้อมูล)",
+          "B. constructor (ผู้สร้างสรรค์ความรู้)",
+          "C. compiler (ผู้รวบรวมข้อมูล)",
+          "D. instructor (ผู้คุมการทำงาน)"
+        ],
+        answer: 1, // index of option B
+        tip: "Slide 1.1 emphasizes: 'IS places you at the centre of learning — an active constructor of knowledge, not a passive receiver.'",
+        citation: "Handbook §1.1"
+      },
+      {
+        id: 2,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "ความแตกต่างระหว่างการบ้านและการศึกษาค้นคว้าอิสระด้านความหมายของคำตอบ",
+        question: "Based on Table 1.1, what type of answers characterizes Independent Study compared to regular classroom homework?",
+        options: [
+          "A. Set, known answers that match the textbook key.",
+          "B. Purely descriptive essays written without scientific context.",
+          "C. Answers to an open-ended question validated through inquiry and original data.",
+          "D. Subjective personal reactions with no empirical scientific evidence required."
+        ],
+        answer: 2, // C
+        tip: "Homework answers are 'set, known answers'. Independent Study answers are 'open-ended answers through inquiry and evidence.'",
+        citation: "Handbook §1.1, Table 1.1"
+      },
+      {
+        id: 3,
+        part: 1,
+        skill: "Skills",
+        bloom: "Analyzing",
+        thaiConcept: "ทักษะความคุ้นเคยในการคิดวิเคราะห์เชิงวิพากษ์เพื่อประเมินคุณภาพของข้อมูล",
+        question: "Which of the following describes the key active mindset behind 'Critical Thinking' as a scientific habit of mind?",
+        options: [
+          "A. Accepting standard ideas easily if stated by authoritative figures.",
+          "B. Judging research claims primarily by the empirical quality of their evidence.",
+          "C. Organizing schedules carefully to divide responsibility within a research team.",
+          "D. Disseminating research conclusions rapidly to maximize publication numbers."
+        ],
+        answer: 1, // B
+        tip: "Slide 1.2 specifies that Critical Thinking means: 'Judge claims by the quality of evidence, not by who makes them.'",
+        citation: "Handbook §1.2"
+      },
+      {
+        id: 4,
+        part: 1,
+        skill: "Attitude",
+        bloom: "Evaluating",
+        thaiConcept: "คุณลักษณะความซื่อสัตย์ทางวิชาการและการจัดการข้อมูลวิจัย",
+        question: "A group's experiment yields data that strongly contradicts their hypothesis. In accordance with the scientific habit of 'Integrity', how should the students respond?",
+        options: [
+          "A. Change the hypothesis retroactively so it perfectly matches the observed values.",
+          "B. Exclude the outlier trials from the data sets until the curve fits their expectations.",
+          "C. Report the results honestly and transparently, exploring reasons for the anomaly.",
+          "D. Discontinue the project immediately and request a pre-tested dataset from the instructor."
+        ],
+        answer: 2, // C
+        tip: "Scientific Integrity means you: 'Report honestly, even when the results surprise you.' Adjusting data is academic misconduct.",
+        citation: "Handbook §1.2"
+      },
+      {
+        id: 5,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "การใช้คู่มือตามแนวทาง 3 ประสงค์",
+        question: "According to Figure 1-1, which part of the Handbook contains templates, checklists, and evaluation rubrics designed to assist you in completing your project?",
+        options: [
+          "A. Part 1: Learn the Ideas (หลักการทฤษฎี)",
+          "B. Part 2: Do the Research (ขั้นตอนกระบวนการ)",
+          "C. Part 3: Use the Toolkit (ชุดเครื่องมือโครงงาน)",
+          "D. Part 4: Theoretical Appendix (ภาคผนวก)"
+        ],
+        answer: 2, // C
+        tip: "The three purposes of the handbook are: 1. Learn the Ideas, 2. Do the Research, 3. Use the Toolkit (Templates, checklists, rubrics).",
+        citation: "Handbook §1.3, Figure 1-1"
+      },
+      {
+        id: 6,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "มาตรฐานทางวิชาการและรูปแบบการอ้างอิงอ้างอิงทางวิทยาศาสตร์",
+        question: "The Handbook formats all structures, lists, citations, tables, and figures in which recognized academic style sheet?",
+        options: [
+          "A. Springer Nature Publication Guidelines 2024",
+          "B. Harvard System of Referencing Standard 2022",
+          "C. American Psychological Association (APA) 7th Edition style sheet",
+          "D. National Curriculum Core Guidelines of Thailand"
+        ],
+        answer: 2, // C
+        tip: "The slide explicitly states: 'Formatted in APA 7th edition style (The 2020 standard for citations, tables and figures in the social sciences).'",
+        citation: "Handbook Title Slide / §1.3"
+      },
+      {
+        id: 7,
+        part: 1,
+        skill: "Skills",
+        bloom: "Understanding",
+        thaiConcept: "ทฤษฎีการสร้างความรู้ของคอนสตรัคติวิสต์",
+        question: "Constructivist learning theory (ทฤษฎีคอนสตรัคติวิสต์) underpins the entire Handbook framework. What is the core axiom of this theory?",
+        options: [
+          "A. Learners absorb information in absolute terms directly from structural textbook lectures.",
+          "B. Learners actively build cognitive understanding by interacting with and exploring environments.",
+          "C. Learner growth is exclusively governed by behavior modeling and external reward parameters.",
+          "D. Learners require high-level cognitive guidance only during high-stakes evaluations."
+        ],
+        answer: 1, // B
+        tip: "Slide Chapter 2 Foundations explains: 'Constructivist learning theory holds that learners actively build knowledge through interaction with their environment — not by passively absorbing facts.'",
+        citation: "Handbook Chapter 2 Foundations"
+      },
+      {
+        id: 8,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "ทัศนะของจอห์น ดิวอี้ เกี่ยวกับกระบวนการสืบเสาะหาความรู้",
+        question: "Which educational philosopher from the slide argued that modern schooling should emphasize the dynamic process of scientific inquiry over the passive accumulation of static facts?",
+        options: [
+          "A. Jerome Bruner (เจอโรม บรูเนอร์)",
+          "B. Jean Piaget (ฌอง เพียเจต์)",
+          "C. John Dewey (จอห์น ดิวอี้)",
+          "D. Lev Vygotsky (เลฟ วายก็อตสกี้)"
+        ],
+        answer: 2, // C
+        tip: "John Dewey (1938) argued that education should emphasize 'the process of inquiry rather than the accumulation of facts.'",
+        citation: "Handbook Chapter 2 Foundations"
+      },
+      {
+        id: 9,
+        part: 1,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "ทฤษฎีการค้นพบของบรูเนอร์",
+        question: "Jerome Bruner is credited as a major pioneer of modern inquiry models. Which concept did he champion?",
+        options: [
+          "A. Scaffolded Experiential Rote Memory (การฝึกฝนแบบจำหลักเกณฑ์)",
+          "B. Discovery Learning (การเรียนรู้โดยใช้การค้นพบ)",
+          "C. Dual-Path Cognitive Language Processing (การประมวลผลภาษาสองวิถี)",
+          "D. Behavioral Conditioning Patterns (รูปแบบการปรับพฤติกรรม)"
+        ],
+        answer: 1, // B
+        tip: "Jerome Bruner championed 'discovery learning — students build understanding by exploring and questioning.'",
+        citation: "Handbook Chapter 2 Foundations"
+      },
+      {
+        id: 10,
+        part: 1,
+        skill: "Skills",
+        bloom: "Analyzing",
+        thaiConcept: "ลักษณะความเป็นวงจรซ้ำๆ ของการสืบเสาะหาความรู้",
+        question: "The 5E Inquiry model is characterized as 'iterative'. What does this term indicate about the process?",
+        options: [
+          "A. Once the evaluation (E5) is complete, the project is finalized without further question.",
+          "B. The process is a strictly linear, one-way progression of step-by-step instructions.",
+          "C. Conclusions drawn frequently raise new questions, sparking further cycles of exploration.",
+          "D. The entire experiment must be repeated exactly five times before drafting reports."
+        ],
+        answer: 2, // C
+        tip: "Figure 2-1 notes: 'Iterative — conclusions spark new questions. The cycle is a continuous loop of discovery, not a one-way line.'",
+        citation: "Handbook §2.1"
+      },
+
+      // Part II: Scientific Reasoning & IBL Principles (11-25)
+      {
+        id: 11,
+        part: 2,
+        skill: "Skills",
+        bloom: "Understanding",
+        thaiConcept: "การจำแนกขั้นตอนขั้นนำ หรือ Engage",
+        question: "A group of Grade 8 students are closely watching light reflect off various surface materials and typing down questions in their logbooks. Which stage of the 5E Inquiry model does this represent?",
+        options: [
+          "A. E1: Engage (มีส่วนร่วม)",
+          "B. E2: Explore (สำรวจ)",
+          "C. M1: Manipulate (ดำเนินการทดลอง)",
+          "D. E4: Elaborate (ขยายความ)"
+        ],
+        answer: 0, // A
+        tip: "Engage (E1) represents capturing interest, observing, wondering, and generating initial, organic questions.",
+        citation: "Handbook Table 2-1"
+      },
+      {
+        id: 12,
+        part: 2,
+        skill: "Skills",
+        bloom: "Applying",
+        thaiConcept: "การดำเนินการทดลองและการเก็บรวบรวมข้อมูลดิบขั้น Explore",
+        question: "A group grows mung bean seeds under specific colored LED arrays and logs daily leaf expansion rates. According to Table 2-1, this action maps directly onto which stage of the inquiry cycle?",
+        options: [
+          "A. E1: Engage (มีส่วนร่วม)",
+          "B. E2: Explore (สำรวจ)",
+          "C. E3: Explain (อธิบาย)",
+          "D. E5: Evaluate (ประเมิน)"
+        ],
+        answer: 1, // B
+        tip: "Explore (E2) includes: 'Investigate the phenomenon and gather information; research, experiment, collect data.'",
+        citation: "Handbook Table 2-1"
+      },
+      {
+        id: 13,
+        part: 2,
+        skill: "Skills",
+        bloom: "Analyzing",
+        thaiConcept: "การสังเคราะห์ข้อสรุปเชิงประจักษ์จากข้อมูลในขั้น Explain",
+        question: "If your research team is busy synthesizing graphical trends, examining control discrepancies, and writing structured, evidence-based claims, you are executing the ________ phase.",
+        options: [
+          "A. E2: Explore (สำรวจ)",
+          "B. E3: Explain (อธิบาย)",
+          "C. E4: Elaborate (ขยายความ)",
+          "D. E5: Evaluate (ประเมิน)"
+        ],
+        answer: 1, // B
+        tip: "Explain (E3) involves: 'Construct understanding from evidence; analyse data and draw conclusions.'",
+        citation: "Handbook Table 2-1"
+      },
+      {
+        id: 14,
+        part: 2,
+        skill: "Skills",
+        bloom: "Applying",
+        thaiConcept: "การต่อยอดความรู้เข้ากับบริบทใหม่ในขั้น Elaborate",
+        question: "After demonstrating that blue light accelerates stem growth in mung beans, the team repeats the protocol using sunflower seedlings to see if the growth pattern applies universally. This refers to:",
+        options: [
+          "A. E1: Engage (มีส่วนร่วม)",
+          "B. E3: Explain (อธิบาย)",
+          "C. E4: Elaborate (ขยายความ)",
+          "D. E5: Evaluate (ประเมิน)"
+        ],
+        answer: 2, // C
+        tip: "Elaborate (E4) refers to: 'Apply understanding to new contexts; test ideas and extend findings.'",
+        citation: "Handbook Table 2-1"
+      },
+      {
+        id: 15,
+        part: 2,
+        skill: "Skills",
+        bloom: "Evaluating",
+        thaiConcept: "การประเมินความถูกต้องและความเป็นธรรมของการทดลองในขั้น Evaluate",
+        question: "During the final phase of their experiment, a student group assesses if their ambient classroom temperature was kept consistent across all test plants. Which stage is this?",
+        options: [
+          "A. E2: Explore (สำรวจ)",
+          "B. E3: Explain (อธิบาย)",
+          "C. E4: Elaborate (ขยายความ)",
+          "D. E5: Evaluate (ประเมิน)"
+        ],
+        answer: 3, // D
+        tip: "Evaluate (E5) includes: 'Reflect on learning and process; assess quality and identify improvements' (e.g. assessing control variables).",
+        citation: "Handbook Table 2-1"
+      },
+      {
+        id: 16,
+        part: 2,
+        skill: "Skills",
+        bloom: "Understanding",
+        thaiConcept: "ความหมายและการรักษาตัวแปรควบคุมในการทดลองที่เป็นธรรม",
+        question: "In standard empirical testing, a 'fair test' is strictly characterized by which of the following requirements?",
+        options: [
+          "A. Ensuring that your final outcome aligns perfectly with your initial hypothesis.",
+          "B. Keeping all independent variables and confounding parameters entirely variable.",
+          "C. Keeping all other variables equal so only the manipulated independent variable is tested.",
+          "D. Changing multiple variables simultaneously to accelerate data collection speeds."
+        ],
+        answer: 2, // C
+        tip: "The handbook notes: 'A fair test keeps all other variables equal' to isolate the variable under investigation.",
+        citation: "Handbook §2.1 Worked Example"
+      },
+      {
+        id: 17,
+        part: 2,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "ความสามารถในการจัดทำหรือลงมือทำตามเกณฑ์ Feasible",
+        question: "Under the FINER framework, a research question is determined to be 'Feasible' (เป็นไปได้) when:",
+        options: [
+          "A. It explores an entirely novel field of research never documented in modern history.",
+          "B. It matches the commercial funding interests of modern scientific companies.",
+          "C. It is answerable using the available time, technical equipment, and research participants.",
+          "D. It addresses broad global challenges without requiring localized data collections."
+        ],
+        answer: 2, // C
+        tip: "Feasible (F in FINER) means: 'Answerable with your available time, equipment, and participants.'",
+        citation: "Handbook §2.2.1, Table 2-2"
+      },
+      {
+        id: 18,
+        part: 2,
+        skill: "Skills",
+        bloom: "Evaluating",
+        thaiConcept: "การวิเคราะห์และประเมินจุดอ่อนของคำถามวิจัยที่กว้างเกินไป",
+        question: "Analyze the question: 'How do plants grow?'. Why is this classified as a weak research question in scientific inquiry?",
+        options: [
+          "A. It does not contain complex academic terminology or specialized definitions.",
+          "B. It is too broad, lacks focus, and does not designate measurable variables.",
+          "C. It is extremely technical and cannot be understood by a Grade 8 scientific team.",
+          "D. It violates standard ethical and legal safety guidelines for plant experimentation."
+        ],
+        answer: 1, // B
+        tip: "The slide classifies 'How do plants grow?' as weak/vague because turning interests into researchable questions requires constraints (measurable, specific).",
+        citation: "Handbook §2.2"
+      },
+      {
+        id: 19,
+        part: 2,
+        skill: "Skills",
+        bloom: "Applying",
+        thaiConcept: "การสร้างคำถามวิจัยที่ชัดเจน เฉพาะเจาะจง และสามารถวัดได้",
+        question: "Identify the strongest, most scientifically refined, and testable research question from the following options:",
+        options: [
+          "A. 'Are organic mung beans better or worse than normal beans?'",
+          "B. 'How does the colour of light affect the growth rate of mung-bean sprouts?'",
+          "C. 'What is the role of light rays in global plant biology?'",
+          "D. 'How can we make green plants grow taller overnight in school labs?'"
+        ],
+        answer: 1, // B
+        tip: "The strong question is 'How does the colour of light affect...?' because it has a specific independent variable (light colour) and measurable dependent variable (growth rate).",
+        citation: "Handbook §2.2"
+      },
+      {
+        id: 20,
+        part: 2,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "ความน่าสนใจและแปลกใหม่ตามเกณฑ์ Novel",
+        question: "Under the FINER framework, what makes a scientific research question truly 'Novel' (แปลกใหม่)?",
+        options: [
+          "A. It is extremely expensive and requires specialized laboratory software.",
+          "B. It explores something new, or confirms, refutes, or extends prior academic findings.",
+          "C. It relies entirely on secondary sources found online without original experiments.",
+          "D. It is complex enough that teachers cannot predict the results beforehand."
+        ],
+        answer: 1, // B
+        tip: "Novel (N in FINER) means: 'Explores something new, or confirms / extends prior findings' (or refutes them).",
+        citation: "Handbook §2.2.1"
+      },
+      {
+        id: 21,
+        part: 2,
+        skill: "Attitude",
+        bloom: "Evaluating",
+        thaiConcept: "จริยธรรมการทำวิจัยและสิทธิการยินยอมรับข้อมูลตามเกณฑ์ Ethical",
+        question: "Which of the following actions directly supports the 'Ethical' requirement of the FINER framework in student projects?",
+        options: [
+          "A. Keeping survey respondents anonymous and ensuring safety protocols during testing.",
+          "B. Publishing student names and private contact details in scientific reports.",
+          "C. Performing experiments on endangered plant species without permission to speed up data.",
+          "D. Relying on copyrighted materials without providing source citations or credits."
+        ],
+        answer: 0, // A
+        tip: "Ethical (E in FINER) is defined as: 'Respects the rights, safety, and dignity of all participants.'",
+        citation: "Handbook §2.2.1"
+      },
+      {
+        id: 22,
+        part: 2,
+        skill: "Skills",
+        bloom: "Analyzing",
+        thaiConcept: "ความสำคัญและความเกี่ยวข้องเชิงความสำคัญตามเกณฑ์ Relevant",
+        question: "According to the FINER framework, a research question is categorized as 'Relevant' when it:",
+        options: [
+          "A. Focuses only on things that interest the group's parents.",
+          "B. Matches standard trivia questions on science TV channels.",
+          "C. Matters directly to scientific understanding, the local community, or future research.",
+          "D. Can be solved quickly without any literature review."
+        ],
+        answer: 2, // C
+        tip: "Relevant (R in FINER) means: 'Matters to science, your community, or future research.'",
+        citation: "Handbook §2.2.1"
+      },
+      {
+        id: 23,
+        part: 2,
+        skill: "Attitude",
+        bloom: "Applying",
+        thaiConcept: "ทักษะแห่งศตวรรษที่ 21 เรื่องการร่วมมือทำงานเป็นทีม",
+        question: "Your team is dividing tasks, resolving minor arguments, setting clear milestones, and checking each other's drafts before submitting. Which 21st-century skill are you demonstrating?",
+        options: [
+          "A. Critical Thinking (การคิดวิเคราะห์อย่างมีวิจารณญาณ)",
+          "B. Collaboration (การทำงานร่วมกันเป็นทีม)",
+          "C. Scientific Integrity (ความซื่อสัตย์ทางวิชาการ)",
+          "D. Computational Synthesis (การสังเคราะห์เชิงคำนวณ)"
+        ],
+        answer: 1, // B
+        tip: "Collaboration is defined in Slide 1.2 as: 'Plan, divide work, and revise together as a research team.'",
+        citation: "Handbook §1.2"
+      },
+      {
+        id: 24,
+        part: 2,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "การวางกรอบเป้าหมายของคำถามวิจัยอย่างรัดกุม",
+        question: "In refining a vague idea into a strong researchable question, which focusing constraint represents defining 'Who', 'What', 'Where', and 'When'?",
+        options: [
+          "A. Theoretical Grounding Factors",
+          "B. Conceptual Literature Reviews",
+          "C. Applying Focusing Constraints",
+          "D. Peer Review Cycles"
+        ],
+        answer: 2, // C
+        tip: "Slide 2.2 'Refining Your Question' suggests: 'Apply focusing constraints: Who?, What?, Where?, When?, How measured?'",
+        citation: "Handbook §2.2"
+      },
+      {
+        id: 25,
+        part: 2,
+        skill: "Knowledge",
+        bloom: "Analyzing",
+        thaiConcept: "ทักษะการคิดวิเคราะห์เชิงระบบจำแนกตามโครงสร้างระดับสูง",
+        question: "Based on Slide 1.1, which set of thinking skills is classified as 'Higher-Order Thinking' (การคิดขั้นสูง) required for Independent Study projects?",
+        options: [
+          "A. Memorization, recall, and simple transcription.",
+          "B. Definition, repetition, and routine task replication.",
+          "C. Analysis, synthesis, and evaluation.",
+          "D. Formatting, citation layout, and spell-checking."
+        ],
+        answer: 2, // C
+        tip: "The slide notes state: 'HIGHER-ORDER THINKING: Analysis, Synthesis, Evaluation. IS demands higher-order thinking.'",
+        citation: "Handbook §1.1"
+      }
+    ];
+
+    const shortAnswerDatabase = [
+      // Part III: One/Two Words Precision (26-35)
+      {
+        id: 26,
+        part: 3,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "ทฤษฎีจิตวิทยาการเรียนรู้แบบคอนสตรัคติวิสต์",
+        question: "What theoretical educational learning framework, supported by Dewey and Bruner, claims that learners actively construct knowledge rather than passively absorbing static facts?",
+        placeholder: "e.g. Constructivism",
+        accepted: ["constructivism", "constructivist theory", "constructivist"],
+        tip: "This learning theory holds that learners actively build knowledge through interaction with their environment.",
+        citation: "Handbook Chapter 2 Foundations"
+      },
+      {
+        id: 27,
+        part: 3,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "ชื่อผู้ริเริ่มคิดแนวทางการเรียนรู้แบบค้นพบ (Discovery Learning)",
+        question: "Write the last name of the psychologist who pioneered 'discovery learning', arguing that students learn best by questioning and exploring.",
+        placeholder: "e.g. Bruner",
+        accepted: ["bruner", "jerome bruner"],
+        tip: "Jerome ________ championed discovery learning.",
+        citation: "Handbook Chapter 2 Foundations"
+      },
+      {
+        id: 28,
+        part: 3,
+        skill: "Skills",
+        bloom: "Remembering",
+        thaiConcept: "ชื่อขั้นตอนแรกในระบบ 5E ของวงจรการสืบเสาะ",
+        question: "What is the technical English name of the very first stage (E1) of the 5E Inquiry Cycle?",
+        placeholder: "e.g. Engage",
+        accepted: ["engage", "engagement"],
+        tip: "E1: Capture interest, wonder, and ask initial questions.",
+        citation: "Handbook §2.1"
+      },
+      {
+        id: 29,
+        part: 3,
+        skill: "Skills",
+        bloom: "Remembering",
+        thaiConcept: "ชื่อขั้นตอนที่สามของการสังเคราะห์สร้างคำอธิบายในระบบ 5E",
+        question: "What is the technical English name of the third stage (E3) where students construct understanding from evidence and analyze data?",
+        placeholder: "e.g. Explain",
+        accepted: ["explain", "explanation"],
+        tip: "E3: Construct understanding from evidence, analyze data.",
+        citation: "Handbook §2.1"
+      },
+      {
+        id: 30,
+        part: 3,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "ความสามารถในการดำเนินการวิจัยได้สำเร็จตามเป้าหมายของ FINER",
+        question: "In the FINER framework, which specific criterion confirms that a research question is realistic to answer given your available tools, time, and budget?",
+        placeholder: "e.g. Feasible",
+        accepted: ["feasible", "feasibility"],
+        tip: "F in FINER: Answerable with available resources.",
+        citation: "Handbook §2.2.1"
+      },
+      {
+        id: 31,
+        part: 3,
+        skill: "Knowledge",
+        bloom: "Remembering",
+        thaiConcept: "รูปแบบการเขียนเอกสารอ้างอิงและบรรณานุกรม",
+        question: "Which specific citation and reference formatting standard is used throughout the IS Handbook? (Provide both style name and edition)",
+        placeholder: "e.g. APA 7th Edition",
+        accepted: ["apa 7th edition", "apa 7th", "apa7", "apa 7"],
+        tip: "The 2020 standard for citations, tables, and figures in the social sciences.",
+        citation: "Handbook Title Slide / §1.3"
+      },
+      {
+        id: 32,
+        part: 3,
+        skill: "Skills",
+        bloom: "Analyzing",
+        thaiConcept: "คุณลักษณะของคำถามวิจัยที่ไม่มีคำตอบตายตัว",
+        question: "Homework questions typically have known, set answers. In contrast, Independent Study answers an ________ question.",
+        placeholder: "e.g. Open-ended",
+        accepted: ["open-ended", "open", "open question", "open-ended question"],
+        tip: "Answers an ________ question through scientific inquiry.",
+        citation: "Handbook §1.1"
+      },
+      {
+        id: 33,
+        part: 3,
+        skill: "Skills",
+        bloom: "Applying",
+        thaiConcept: "ทักษะในการแบ่งและจำแนกปัญหาใหญ่ออกเป็นปัญหาย่อยๆ",
+        question: "Which scientific habit of mind is defined as the capability to 'break a large, messy question into investigable parts'?",
+        placeholder: "e.g. Problem Solving",
+        accepted: ["problem solving", "problem-solving"],
+        tip: "Habit number 2: Break a large, messy question into investigable parts.",
+        citation: "Handbook §1.2"
+      },
+      {
+        id: 34,
+        part: 3,
+        skill: "Knowledge",
+        bloom: "Understanding",
+        thaiConcept: "รูปแบบการเรียนรู้ที่ไม่เป็นเส้นตรงแต่เป็นลูปของวงจรสะท้อนกลับ",
+        question: "Because scientific inquiry is a continuous loop where conclusions spark new questions rather than a straight line, it is described as being ________.",
+        placeholder: "e.g. Iterative",
+        accepted: ["iterative", "an iterative loop", "non-linear"],
+        tip: "The cycle is a continuous loop of discovery, also known in Thai as 'วงรอบซ้ำ'.",
+        citation: "Handbook §2.1"
+      },
+      {
+        id: 35,
+        part: 3,
+        skill: "Skills",
+        bloom: "Remembering",
+        thaiConcept: "ตัวอย่างการทดลองจริงที่ปรากฏในสไลด์บทที่สอง",
+        question: "What specific plant species was used in Chapter 2's worked experiment example to test the effects of light colour?",
+        placeholder: "e.g. Mung Bean",
+        accepted: ["mung bean", "mung-bean", "mung beans", "mung-bean sprouts", "mung bean sprouts"],
+        tip: "A ________-bean light experiment.",
+        citation: "Handbook §2.1 Worked Example"
+      }
+    ];
+
+    // State Management
+    let timerValue = 40 * 60; // 40 minutes in seconds
+    let timerInterval = null;
+    let isTimerRunning = true;
+    let studentAnswers = {
+      part1: {},
+      part2: {},
+      part3: {}
+    };
+
+    // Load Exam Questions into UI
+    function initExam() {
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      startTimer();
+      updateProgress();
+    }
+
+    function renderPart1() {
+      const container = document.getElementById('questions-part1');
+      container.innerHTML = '';
+      mcqDatabase.filter(q => q.part === 1).forEach((q, index) => {
+        const qCard = document.createElement('div');
+        qCard.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 hover:border-blue-200 transition duration-200";
+        qCard.id = `q-card-${q.id}`;
+        
+        qCard.innerHTML = `
+          <div class="flex justify-between items-start gap-4">
+            <div class="flex items-center gap-2">
+              <span class="font-sans font-bold text-xs bg-slate-100 text-slate-800 px-2 py-1 rounded">Q${q.id}</span>
+              <span class="text-xs text-slate-400 font-sans italic">${q.citation}</span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-sans">${q.skill}</span>
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-purple-50 text-purple-800 px-2 py-0.5 rounded font-sans">${q.bloom}</span>
+            </div>
+          </div>
+          
+          <div class="space-y-1">
+            <p class="text-base font-semibold leading-relaxed text-slate-900">${q.question}</p>
+            <p class="text-xs text-slate-500 font-sans italic">จุดประสงค์วิชาการ: ${q.thaiConcept}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            ${q.options.map((option, optIdx) => `
+              <button type="button" onclick="selectMCQ(${q.id}, ${optIdx}, 1)" id="opt-${q.id}-${optIdx}" class="text-left font-sans text-sm p-3.5 rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 focus:outline-none flex items-center justify-between">
+                <span>${option}</span>
+                <span class="indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center"></span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    function renderPart2() {
+      const container = document.getElementById('questions-part2');
+      container.innerHTML = '';
+      mcqDatabase.filter(q => q.part === 2).forEach((q, index) => {
+        const qCard = document.createElement('div');
+        qCard.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 hover:border-blue-200 transition duration-200";
+        qCard.id = `q-card-${q.id}`;
+        
+        qCard.innerHTML = `
+          <div class="flex justify-between items-start gap-4">
+            <div class="flex items-center gap-2">
+              <span class="font-sans font-bold text-xs bg-slate-100 text-slate-800 px-2 py-1 rounded">Q${q.id}</span>
+              <span class="text-xs text-slate-400 font-sans italic">${q.citation}</span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-sans">${q.skill}</span>
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-purple-50 text-purple-800 px-2 py-0.5 rounded font-sans">${q.bloom}</span>
+            </div>
+          </div>
+          
+          <div class="space-y-1">
+            <p class="text-base font-semibold leading-relaxed text-slate-900">${q.question}</p>
+            <p class="text-xs text-slate-500 font-sans italic">จุดประสงค์วิชาการ: ${q.thaiConcept}</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            ${q.options.map((option, optIdx) => `
+              <button type="button" onclick="selectMCQ(${q.id}, ${optIdx}, 2)" id="opt-${q.id}-${optIdx}" class="text-left font-sans text-sm p-3.5 rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 focus:outline-none flex items-center justify-between">
+                <span>${option}</span>
+                <span class="indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center"></span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    function renderPart3() {
+      const container = document.getElementById('questions-part3');
+      container.innerHTML = '';
+      shortAnswerDatabase.forEach((q) => {
+        const qCard = document.createElement('div');
+        qCard.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 hover:border-blue-200 transition duration-200";
+        qCard.id = `q-card-${q.id}`;
+        
+        qCard.innerHTML = `
+          <div class="flex justify-between items-start gap-4">
+            <div class="flex items-center gap-2">
+              <span class="font-sans font-bold text-xs bg-slate-100 text-slate-800 px-2 py-1 rounded">Q${q.id}</span>
+              <span class="text-xs text-slate-400 font-sans italic">${q.citation}</span>
+            </div>
+            <div class="flex gap-1.5">
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-sans">${q.skill}</span>
+              <span class="text-[10px] uppercase tracking-wider font-bold bg-purple-50 text-purple-800 px-2 py-0.5 rounded font-sans">${q.bloom}</span>
+            </div>
+          </div>
+          
+          <div class="space-y-1">
+            <p class="text-base font-semibold leading-relaxed text-slate-900">${q.question}</p>
+            <p class="text-xs text-slate-500 font-sans italic">จุดประสงค์วิชาการ: ${q.thaiConcept}</p>
+          </div>
+
+          <div class="pt-2 max-w-md">
+            <input type="text" oninput="saveShortAnswer(${q.id}, this.value)" placeholder="${q.placeholder}" class="w-full font-sans text-sm px-4 py-3 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white transition-all duration-200">
+          </div>
+        `;
+        container.appendChild(qCard);
+      });
+    }
+
+    // Capture MCQ inputs
+    function selectMCQ(qId, optIdx, partNum) {
+      if (!isTimerRunning) return; // Ignore input if paused
+      
+      const partKey = partNum === 1 ? 'part1' : 'part2';
+      
+      // Clear previous styles
+      const currentAnswer = studentAnswers[partKey][qId];
+      if (currentAnswer !== undefined) {
+        const prevBtn = document.getElementById(`opt-${qId}-${currentAnswer}`);
+        if (prevBtn) {
+          prevBtn.className = prevBtn.className.replace(' bg-blue-50 border-blue-600', '').replace(' border-blue-600', '');
+          prevBtn.querySelector('.indicator').innerHTML = '';
+          prevBtn.querySelector('.indicator').className = "indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center";
+        }
+      }
+
+      // Record choice
+      studentAnswers[partKey][qId] = optIdx;
+
+      // Update button styling
+      const selectedBtn = document.getElementById(`opt-${qId}-${optIdx}`);
+      selectedBtn.className += ' bg-blue-50 border-blue-600';
+      selectedBtn.querySelector('.indicator').innerHTML = '<div class="w-2.5 h-2.5 rounded-full bg-blue-800"></div>';
+      selectedBtn.querySelector('.indicator').className = "indicator w-4 h-4 rounded-full border border-blue-600 flex items-center justify-center";
+
+      updateProgress();
+    }
+
+    // Capture Short Answer inputs
+    function saveShortAnswer(qId, val) {
+      if (!isTimerRunning) return;
+      studentAnswers.part3[qId] = val.trim();
+      updateProgress();
+    }
+
+    // Compute Progress Metrics
+    function updateProgress() {
+      const p1Answered = Object.keys(studentAnswers.part1).length;
+      const p2Answered = Object.keys(studentAnswers.part2).length;
+      const p3Answered = Object.keys(studentAnswers.part3).filter(k => studentAnswers.part3[k] !== "").length;
+      
+      document.getElementById('badge-part1').innerText = `${p1Answered}/10`;
+      document.getElementById('badge-part2').innerText = `${p2Answered}/15`;
+      document.getElementById('badge-part3').innerText = `${p3Answered}/10`;
+
+      const totalAnswered = p1Answered + p2Answered + p3Answered;
+      const percentage = (totalAnswered / 35) * 100;
+      document.getElementById('progressBar').style.width = `${percentage}%`;
+    }
+
+    // Active Timer System
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (!isTimerRunning) return;
+        timerValue--;
+        updateTimerDisplay();
+        
+        if (timerValue <= 0) {
+          clearInterval(timerInterval);
+          showNotification("Time has Expired!", "Your exam has reached the 40-minute limit and will be submitted automatically.");
+          executeFinalSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timerValue / 60);
+      const seconds = timerValue % 60;
+      const displayStr = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      document.getElementById('timerDisplay').innerText = displayStr;
+
+      // Pulse color change at 5 mins remaining
+      if (timerValue < 300) {
+        const container = document.getElementById('timerContainer');
+        container.className = container.className.replace('bg-amber-50 border-amber-200 text-amber-900', 'bg-rose-50 border-rose-300 text-rose-800 animate-pulse');
+      }
+    }
+
+    function toggleTimer() {
+      isTimerRunning = !isTimerRunning;
+      const pauseIcon = document.getElementById('pauseIcon');
+      if (isTimerRunning) {
+        // Paused -> Running
+        pauseIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>`;
+        showNotification("Timer Resumed", "You can now edit your responses again.", false);
+        toggleFormInput(true);
+      } else {
+        // Running -> Paused
+        pauseIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>`;
+        showNotification("Timer Paused", "Editing is frozen while the exam is paused.", true);
+        toggleFormInput(false);
+      }
+    }
+
+    function toggleFormInput(enable) {
+      const inputs = document.querySelectorAll('input[type="text"]');
+      inputs.forEach(input => {
+        if (input.id !== 'examDate') {
+          input.disabled = !enable;
+        }
+      });
+    }
+
+    // Modal Notifications
+    function showNotification(title, text, isWarning = true) {
+      document.getElementById('notifTitle').innerText = title;
+      document.getElementById('notifText').innerText = text;
+      
+      const dialog = document.getElementById('notificationDialog');
+      dialog.classList.remove('hidden');
+      if (!isWarning) {
+        dialog.className = dialog.className.replace('bg-amber-50 border-amber-200', 'bg-emerald-50 border-emerald-200 text-emerald-900');
+      } else {
+        dialog.className = dialog.className.replace('bg-emerald-50 border-emerald-200', 'bg-amber-50 border-amber-200 text-amber-900');
+      }
+      setTimeout(closeNotif, 5000);
+    }
+
+    function closeNotif() {
+      document.getElementById('notificationDialog').classList.add('hidden');
+    }
+
+    // Submissions Confirmation Overlay
+    function confirmSubmit() {
+      document.getElementById('confirmDialog').classList.remove('hidden');
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirmDialog').classList.add('hidden');
+    }
+
+    // Global Grading State
+    let gradingReportData = null;
+
+    // Core Grading & Analysis Engine
+    function executeFinalSubmission(auto = false) {
+      closeConfirmDialog();
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      
+      let rawScore = 0;
+      
+      // Calculate Sub-Skills Score Vectors
+      let metrics = {
+        K: { total: 0, scored: 0 },   // Knowledge
+        S: { total: 0, scored: 0 },   // Skills
+        A: { total: 0, scored: 0 },   // Attitude
+        HOTS: { total: 0, scored: 0 } // Bloom's Higher-Order
+      };
+
+      const resultBreakdown = [];
+
+      // Grade Part 1 & Part 2 (MCQs)
+      mcqDatabase.forEach((q) => {
+        const studentAns = q.part === 1 ? studentAnswers.part1[q.id] : studentAnswers.part2[q.id];
+        const isCorrect = studentAns === q.answer;
+        
+        // Populate skill counters
+        metrics[q.skill === "Knowledge" ? "K" : (q.skill === "Skills" ? "S" : "A")].total += 1;
+        if (isCorrect) {
+          rawScore++;
+          metrics[q.skill === "Knowledge" ? "K" : (q.skill === "Skills" ? "S" : "A")].scored += 1;
+        }
+
+        if (["Analyzing", "Evaluating", "Creating"].includes(q.bloom)) {
+          metrics.HOTS.total += 1;
+          if (isCorrect) metrics.HOTS.scored += 1;
+        }
+
+        resultBreakdown.push({
+          id: q.id,
+          question: q.question,
+          isCorrect: isCorrect,
+          correctText: q.options[q.answer],
+          studentText: studentAns !== undefined ? q.options[studentAns] : "No Answer",
+          tip: q.tip,
+          citation: q.citation
+        });
+
+        // Visually mark exam paper card with success/fail indicator
+        const card = document.getElementById(`q-card-${q.id}`);
+        if (card) {
+          if (isCorrect) {
+            card.classList.add('bg-emerald-50/50', 'border-emerald-500');
+          } else {
+            card.classList.add('bg-rose-50/50', 'border-rose-400');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = "mt-3 p-3 bg-white rounded-lg border border-rose-100 text-xs text-rose-900 font-sans space-y-1";
+            errorDiv.innerHTML = `
+              <p><strong>Incorrect Response.</strong> Correct Answer: <span class="font-semibold text-slate-800">${q.options[q.answer]}</span></p>
+              <p class="text-slate-500 italic mt-1">Source context: ${q.tip} (${q.citation})</p>
+            `;
+            card.appendChild(errorDiv);
+          }
+        }
+      });
+
+      // Grade Part 3 (Short Answer)
+      shortAnswerDatabase.forEach((q) => {
+        const studentAns = (studentAnswers.part3[q.id] || "").toLowerCase();
+        const isCorrect = q.accepted.includes(studentAns);
+        
+        metrics[q.skill === "Knowledge" ? "K" : (q.skill === "Skills" ? "S" : "A")].total += 1;
+        if (isCorrect) {
+          rawScore++;
+          metrics[q.skill === "Knowledge" ? "K" : (q.skill === "Skills" ? "S" : "A")].scored += 1;
+        }
+
+        if (["Analyzing", "Evaluating", "Creating"].includes(q.bloom)) {
+          metrics.HOTS.total += 1;
+          if (isCorrect) metrics.HOTS.scored += 1;
+        }
+
+        resultBreakdown.push({
+          id: q.id,
+          question: q.question,
+          isCorrect: isCorrect,
+          correctText: q.accepted[0].toUpperCase(),
+          studentText: studentAnswers.part3[q.id] || "No Answer",
+          tip: q.tip,
+          citation: q.citation
+        });
+
+        const card = document.getElementById(`q-card-${q.id}`);
+        if (card) {
+          if (isCorrect) {
+            card.classList.add('bg-emerald-50/50', 'border-emerald-500');
+          } else {
+            card.classList.add('bg-rose-50/50', 'border-rose-400');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = "mt-3 p-3 bg-white rounded-lg border border-rose-100 text-xs text-rose-900 font-sans space-y-1";
+            errorDiv.innerHTML = `
+              <p><strong>Incorrect Response.</strong> Accepted key terminology: <span class="font-semibold text-slate-800">${q.accepted[0].toUpperCase()}</span></p>
+              <p class="text-slate-500 italic mt-1">Concept logic: ${q.tip} (${q.citation})</p>
+            `;
+            card.appendChild(errorDiv);
+          }
+        }
+      });
+
+      // Convert vectors to scores
+      const K_perc = Math.round((metrics.K.scored / metrics.K.total) * 100) || 0;
+      const S_perc = Math.round((metrics.S.scored / metrics.S.total) * 100) || 0;
+      const A_perc = Math.round((metrics.A.scored / metrics.A.total) * 100) || 0;
+      const HOTS_perc = Math.round((metrics.HOTS.scored / metrics.HOTS.total) * 100) || 0;
+
+      // CEFR Grade Estimator
+      let cefrGrade = "A2 Key (Pass)";
+      let perfBadgeClass = "bg-blue-100 text-blue-800";
+      let performanceText = "Satisfactory Achievement";
+      
+      if (rawScore >= 31) {
+        cefrGrade = "B2 First (Grade A)";
+        performanceText = "Distinguished / Outstanding Mastery";
+        perfBadgeClass = "bg-emerald-100 text-emerald-800";
+      } else if (rawScore >= 26) {
+        cefrGrade = "B2 First (Grade B)";
+        performanceText = "Excellent / Highly Proficient";
+        perfBadgeClass = "bg-teal-100 text-teal-800";
+      } else if (rawScore >= 20) {
+        cefrGrade = "B1 Preliminary (Grade C)";
+        performanceText = "Proficient Competence";
+        perfBadgeClass = "bg-amber-100 text-amber-800";
+      } else {
+        cefrGrade = "A2 Key (Needs Consolidation)";
+        performanceText = "Support & Recovery Advised";
+        perfBadgeClass = "bg-rose-100 text-rose-800";
+      }
+
+      // Display Final Diagnostics
+      document.getElementById('finalScoreDisplay').innerText = `${rawScore} / 35`;
+      document.getElementById('fceGradeDisplay').innerText = cefrGrade;
+      document.getElementById('performanceBadge').innerText = performanceText;
+      document.getElementById('performanceBadge').className = `text-xs px-2.5 py-1 rounded-full font-sans font-bold uppercase tracking-wider ${perfBadgeClass}`;
+      
+      const secondsUsed = (40 * 60) - timerValue;
+      const displayMinutes = Math.floor(secondsUsed / 60);
+      const displaySeconds = secondsUsed % 60;
+      document.getElementById('timeUsedDisplay').innerText = `${displayMinutes.toString().padStart(2, '0')}:${displaySeconds.toString().padStart(2, '0')}`;
+
+      // Update bars
+      document.getElementById('skillScore-K').innerText = `${K_perc}%`;
+      document.getElementById('skillBar-K').style.width = `${K_perc}%`;
+      
+      document.getElementById('skillScore-S').innerText = `${S_perc}%`;
+      document.getElementById('skillBar-S').style.width = `${S_perc}%`;
+      
+      document.getElementById('skillScore-A').innerText = `${A_perc}%`;
+      document.getElementById('skillBar-A').style.width = `${A_perc}%`;
+      
+      document.getElementById('skillScore-HOTS').innerText = `${HOTS_perc}%`;
+      document.getElementById('skillBar-HOTS').style.width = `${HOTS_perc}%`;
+
+      // Set Student Details
+      const name = document.getElementById('studentName').value || "Undetermined Student";
+      const grp = document.getElementById('studentGroup').value || "No Group";
+      document.getElementById('reportHeaderInfo').innerText = `Student Profile: ${name} | Group Assigned: ${grp} | Academic Year 2025–2026`;
+
+      // Formulate feedback based on performance profiles
+      let strengths = "";
+      let weaknesses = "";
+
+      if (K_perc >= 80) {
+        strengths += "• Shows excellent factual recall of standard terminology (such as Constructivism and APA formatting specs). ";
+      } else {
+        weaknesses += "• Review core definitions of standard inquiry concepts (Constructivism, APA styling, John Dewey vs Jerome Bruner core theories). ";
+      }
+
+      if (S_perc >= 80) {
+        strengths += "• Proficient in analyzing inquiry cycle stages and identifying fair tests with clear variables. ";
+      } else {
+        weaknesses += "• Focus on separating E2 (Explore) from E3 (Explain) and maintaining constant control variables inside experiments. ";
+      }
+
+      if (A_perc >= 80) {
+        strengths += "• Exhibits solid understanding of scientific integrity, publication ethics, and academic teamwork principles. ";
+      } else {
+        weaknesses += "• Re-read scientific habits of mind with particular focus on academic Integrity (honest data reports even when surprise occurs). ";
+      }
+
+      if (HOTS_perc >= 80) {
+        strengths += "• High performance in Higher-Order Thinking (Analysis, Synthesis, and Question Refinement using FINER rules).";
+      } else {
+        weaknesses += "• Practice converting generic questions (How do plants grow?) into strong, refined, measurable questions using focusing constraints.";
+      }
+
+      if (!strengths) strengths = "• Solid attendance. Work is continuing to establish consistent strengths across inquiry modules.";
+      if (!weaknesses) weaknesses = "• Excellent performance across all targets. Continue applying this high rigor as your group moves into Chapter 3 (PBL).";
+
+      document.getElementById('strengthsFeedback').innerText = strengths;
+      document.getElementById('weaknessesFeedback').innerText = weaknesses;
+
+      // Show Diagnostic Modal Panel
+      document.getElementById('diagnosticModal').classList.remove('hidden');
+
+      // Populate Global Report Object for Downloader
+      gradingReportData = {
+        name: name,
+        group: grp,
+        date: document.getElementById('examDate').value,
+        score: `${rawScore}/35`,
+        cefr: cefrGrade,
+        timeUsed: `${displayMinutes}m ${displaySeconds}s`,
+        skills: {
+          K: K_perc,
+          S: S_perc,
+          A: A_perc,
+          HOTS: HOTS_perc
+        },
+        strengths: strengths,
+        weaknesses: weaknesses,
+        results: resultBreakdown
+      };
+    }
+
+    function closeDiagnostic() {
+      document.getElementById('diagnosticModal').classList.add('hidden');
+      showNotification("Review Mode", "You are now reviewing your submitted exam. Correct answers and logic are displayed below each item.", false);
+    }
+
+    // Dynamic Report File Generator & Downloader
+    function downloadDiagnosticReport() {
+      if (!gradingReportData) return;
+
+      const reportStr = `========================================================================
+ACADEMIC DIAGNOSTIC & EVALUATION REPORT (BILINGUAL IS EP)
+========================================================================
+STUDENT NAME:      ${gradingReportData.name}
+RESEARCH GROUP:    ${gradingReportData.group}
+DATE EVALUATED:    ${gradingReportData.date}
+RAW EXAM SCORE:    ${gradingReportData.score} (35 points scale)
+CEFR EQUIVALENCY:  ${gradingReportData.cefr}
+TOTAL TIME TAKEN:  ${gradingReportData.timeUsed}
+------------------------------------------------------------------------
+
+COGNITIVE DOMAIN & MASTERY PERCENTILE BREAKDOWN:
+------------------------------------------------------------------------
+- Knowledge (Vocabulary & Terms Mastery)  : ${gradingReportData.skills.K}%
+- Skills (Reasoning & Fair Testing)        : ${gradingReportData.skills.S}%
+- Attitude (Integrity & Collaboration)     : ${gradingReportData.skills.A}%
+- Bloom's Higher-Order Thinking Skills    : ${gradingReportData.skills.HOTS}%
+
+PERSONALIZED LEARNING & REMEDIATION MATRIX:
+------------------------------------------------------------------------
+STRENGTHS IDENTIFIED:
+${gradingReportData.strengths}
+
+KEY FOCUS AREAS & RECOMMENDED REMEDIATION:
+${gradingReportData.weaknesses}
+
+========================================================================
+DETAILED QUESTION-BY-QUESTION DIAGNOSTIC SUMMARY:
+========================================================================
+${gradingReportData.results.map(r => `[Q${r.id}] - ${r.isCorrect ? 'CORRECT (1/1 pt)' : 'INCORRECT (0/1 pt)'}
+Question: ${r.question}
+Student's Response: ${r.studentText}
+Target Academic Key: ${r.correctText}
+Inquiry Concept: ${r.tip} (${r.citation})
+------------------------------------------------------------------------`).join('\n')}
+
+========================================================================
+APA 7TH EDITION / SPRINGER NATURE METRIC SYSTEM - GENERATED 2026
+========================================================================`;
+
+      const blob = new Blob([reportStr], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Diagnostic_Report_${gradingReportData.name.replace(/\s+/g, '_')}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Launch
+    window.onload = function() {
+      initExam();
+    };
+  </script>
+</body>
+</html>
